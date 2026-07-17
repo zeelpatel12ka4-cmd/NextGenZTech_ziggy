@@ -10,7 +10,7 @@ const crypto = require("crypto");
 // @access  Private (Customer only)
 const placeOrder = async (req, res) => {
   try {
-    const { items, deliveryAddress } = req.body;
+    const { items, deliveryAddress, paymentMethod } = req.body;
 
     if (!items || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ success: false, message: "Cart items are missing" });
@@ -52,7 +52,28 @@ const placeOrder = async (req, res) => {
     const deliveryFee = 40;
     const finalAmount = totalAmount + deliveryFee;
 
-    // Create Razorpay Order
+    // Create Order based on Payment Method
+    if (paymentMethod === "cod") {
+      const order = await Order.create({
+        customerId: req.user._id,
+        restaurantId,
+        items: resolvedItems,
+        totalAmount: finalAmount,
+        paymentStatus: false,
+        paymentMethod: "cod",
+        razorpayOrderId: `cod_${Date.now()}_${Math.random().toString(36).substring(7)}`,
+        deliveryAddress,
+      });
+
+      return res.status(201).json({
+        success: true,
+        orderId: order._id,
+        isCod: true,
+        message: "Order placed successfully using Cash on Delivery!",
+      });
+    }
+
+    // Create Razorpay Order (Online Payment)
     const options = {
       amount: Math.round(finalAmount * 100), // amount in paise
       currency: "INR",
@@ -156,8 +177,8 @@ const verifyOrder = async (req, res) => {
 // @access  Private (Customer only)
 const getCustomerOrders = async (req, res) => {
   try {
-    // Only return paid orders (or all, but paid is standard for history. Let's return all orders that are paid, or where paymentStatus is true, to display history. Let's return all paid orders.)
-    const orders = await Order.find({ customerId: req.user._id, paymentStatus: true })
+    // Only return paid orders or COD orders
+    const orders = await Order.find({ customerId: req.user._id, $or: [{ paymentStatus: true }, { paymentMethod: "cod" }] })
       .populate("restaurantId", "name logoImage")
       .sort({ createdAt: -1 });
 
@@ -178,8 +199,8 @@ const getRestaurantOrders = async (req, res) => {
       return res.status(404).json({ success: false, message: "Restaurant not found for this account" });
     }
 
-    // Only return paid orders
-    const orders = await Order.find({ restaurantId: restaurant._id, paymentStatus: true })
+    // Only return paid orders or COD orders
+    const orders = await Order.find({ restaurantId: restaurant._id, $or: [{ paymentStatus: true }, { paymentMethod: "cod" }] })
       .populate("customerId", "name email address")
       .sort({ createdAt: -1 });
 

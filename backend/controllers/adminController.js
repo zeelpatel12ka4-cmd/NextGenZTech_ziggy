@@ -9,7 +9,7 @@ const getPlatformStats = async (req, res) => {
   try {
     const totalRestaurants = await Restaurant.countDocuments();
     const totalCustomers = await User.countDocuments({ role: "customer" });
-    const paidOrders = await Order.find({ paymentStatus: true });
+    const paidOrders = await Order.find({ $or: [{ paymentStatus: true }, { paymentMethod: "cod" }] });
 
     const totalOrders = paidOrders.length;
     const totalRevenue = paidOrders.reduce((acc, o) => acc + o.totalAmount, 0);

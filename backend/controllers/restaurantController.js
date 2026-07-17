@@ -83,15 +83,15 @@ const getRestaurantStats = async (req, res) => {
       return res.status(404).json({ success: false, message: "Restaurant not found" });
     }
 
-    // Find all paid orders for this restaurant
-    const orders = await Order.find({ restaurantId: restaurant._id, paymentStatus: true });
+    // Find all paid or COD orders for this restaurant
+    const orders = await Order.find({ restaurantId: restaurant._id, $or: [{ paymentStatus: true }, { paymentMethod: "cod" }] });
 
     const totalOrders = orders.length;
     const totalRevenue = orders.reduce((acc, order) => acc + order.totalAmount, 0);
     const pendingOrdersCount = await Order.countDocuments({
       restaurantId: restaurant._id,
-      paymentStatus: true,
       orderStatus: "Food Processing",
+      $or: [{ paymentStatus: true }, { paymentMethod: "cod" }],
     });
 
     return res.json({

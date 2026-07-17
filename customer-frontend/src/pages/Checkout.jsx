@@ -12,6 +12,7 @@ const Checkout = () => {
   const [cartItemsDetails, setCartItemsDetails] = useState([]);
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState("online");
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
@@ -85,11 +86,18 @@ const Checkout = () => {
       const res = await API.post("/order/place", {
         items: cartItems,
         deliveryAddress: address,
+        paymentMethod,
       });
 
       if (!res.data.success) {
         setError("Failed to create order");
         setSubmitting(false);
+        return;
+      }
+
+      if (res.data.isCod) {
+        await clearAllCart();
+        navigate(`/order-success?orderId=${res.data.orderId}`);
         return;
       }
 
@@ -236,17 +244,66 @@ const Checkout = () => {
 
             {/* Payment method info */}
             <div className="bg-white rounded-3xl p-6 border border-slate-150 shadow-sm">
-              <h2 className="text-base font-black text-slate-heading mb-3 flex items-center gap-2">
+              <h2 className="text-base font-black text-slate-heading mb-4 flex items-center gap-2">
                 <CreditCard size={18} className="text-brand" />
                 Payment Method
               </h2>
-              <div className="p-4 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-between">
-                <div>
-                  <span className="text-sm font-black text-slate-heading">Razorpay Secure Online Checkout</span>
-                  <p className="text-xs text-slate-body font-semibold mt-0.5">Supports Cards, UPI, Netbanking, Wallets</p>
+              
+              <div className="space-y-3">
+                {/* Online Payment Option */}
+                <div 
+                  className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
+                    paymentMethod === "online" 
+                      ? "border-brand bg-orange-50/30" 
+                      : "border-slate-200 bg-slate-50 hover:bg-slate-100/50"
+                  }`}
+                  onClick={() => setPaymentMethod("online")}
+                >
+                  <div className="flex items-center gap-3">
+                    <input 
+                      type="radio" 
+                      name="paymentMethod" 
+                      value="online" 
+                      checked={paymentMethod === "online"}
+                      onChange={() => setPaymentMethod("online")}
+                      className="accent-brand h-4 w-4"
+                    />
+                    <div>
+                      <span className="text-sm font-black text-slate-heading">Razorpay Secure Online Payment</span>
+                      <p className="text-xs text-slate-body font-semibold mt-0.5">UPI, Cards, Netbanking, Wallets</p>
+                    </div>
+                  </div>
+                  <div className="bg-brand-light text-brand text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider">
+                    Instant
+                  </div>
                 </div>
-                <div className="bg-brand-light text-brand text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider">
-                  Instant
+
+                {/* Cash on Delivery Option */}
+                <div 
+                  className={`flex items-center justify-between p-4 rounded-2xl border cursor-pointer transition-all ${
+                    paymentMethod === "cod" 
+                      ? "border-brand bg-orange-50/30" 
+                      : "border-slate-200 bg-slate-50 hover:bg-slate-100/50"
+                  }`}
+                  onClick={() => setPaymentMethod("cod")}
+                >
+                  <div className="flex items-center gap-3">
+                    <input 
+                      type="radio" 
+                      name="paymentMethod" 
+                      value="cod" 
+                      checked={paymentMethod === "cod"}
+                      onChange={() => setPaymentMethod("cod")}
+                      className="accent-brand h-4 w-4"
+                    />
+                    <div>
+                      <span className="text-sm font-black text-slate-heading">Cash on Delivery (COD)</span>
+                      <p className="text-xs text-slate-body font-semibold mt-0.5">Pay in cash or UPI when your food arrives</p>
+                    </div>
+                  </div>
+                  <div className="bg-slate-200 text-slate-700 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wider">
+                    COD
+                  </div>
                 </div>
               </div>
             </div>
@@ -292,12 +349,12 @@ const Checkout = () => {
                 <span className="text-brand">₹{total}</span>
               </div>
 
-              <button
+               <button
                 onClick={() => handlePayment(false)}
                 disabled={submitting}
                 className="w-full py-3.5 bg-brand hover:bg-brand-hover text-white font-bold rounded-full shadow-md hover:shadow-lg transition-all text-sm mb-2.5 disabled:opacity-50"
               >
-                {submitting ? "Processing Payment..." : "Pay Now"}
+                {submitting ? "Placing Order..." : paymentMethod === "cod" ? "Place Order (COD)" : "Pay Now"}
               </button>
 
               {/* Developer Bypass checkout option */}

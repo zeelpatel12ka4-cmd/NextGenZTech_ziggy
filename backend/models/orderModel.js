@@ -43,7 +43,12 @@ const orderSchema = new mongoose.Schema(
     },
     razorpayOrderId: {
       type: String,
-      required: true,
+      required: false,
+    },
+    paymentMethod: {
+      type: String,
+      enum: ["online", "cod"],
+      default: "online",
     },
     razorpayPaymentId: {
       type: String,
