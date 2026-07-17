@@ -61,7 +61,7 @@ const MenuManagement = () => {
     setPrice(item.price.toString());
     setCategory(item.category);
     setFoodImageFile(null);
-    setFoodImagePreview(`http://localhost:4000/uploads/${item.image}`);
+    setFoodImagePreview(`https://nextgenztech-ziggy.onrender.com/uploads/${item.image}`);
     setFormError("");
     setFormSuccess("");
     setIsModalOpen(true);
@@ -192,7 +192,7 @@ const MenuManagement = () => {
                   {/* Food Image */}
                   <div className="aspect-video w-full bg-slate-50 rounded-2xl overflow-hidden border border-slate-100 mb-4">
                     <img
-                      src={`http://localhost:4000/uploads/${food.image}`}
+                      src={`https://nextgenztech-ziggy.onrender.com/uploads/${food.image}`}
                       alt={food.name}
                       className="w-full h-full object-cover"
                       onError={(e) => {

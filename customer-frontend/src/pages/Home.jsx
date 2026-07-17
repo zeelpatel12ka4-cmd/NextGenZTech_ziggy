@@ -153,7 +153,7 @@ const Home = () => {
                 {/* Logo Image */}
                 <div className="aspect-video w-full rounded-2xl overflow-hidden bg-slate-100 relative mb-4">
                   <img
-                    src={`http://localhost:4000/uploads/${restaurant.logoImage}`}
+                    src={`https://nextgenztech-ziggy.onrender.com/uploads/${restaurant.logoImage}`}
                     alt={restaurant.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
                     onError={(e) => {
