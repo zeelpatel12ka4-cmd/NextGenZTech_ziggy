@@ -90,7 +90,7 @@ const OrderHistory = () => {
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-xl overflow-hidden bg-slate-50 border border-slate-100">
                         <img
-                          src={`https://nextgenztech-ziggy.onrender.com/uploads/${order.restaurantId?.logoImage}`}
+                          src={`https://nextgenztech-ziggy-1.onrender.com/uploads/${order.restaurantId?.logoImage}`}
                           alt={order.restaurantId?.name}
                           className="w-full h-full object-cover"
                           onError={(e) => {

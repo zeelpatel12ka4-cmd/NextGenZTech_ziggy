@@ -138,7 +138,7 @@ const Applications = () => {
                 <div className="flex gap-4 items-start sm:items-center">
                   <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-50 border border-slate-100 flex-shrink-0">
                     <img
-                      src={`https://nextgenztech-ziggy.onrender.com/uploads/${app.logoImage}`}
+                      src={`https://nextgenztech-ziggy-1.onrender.com/uploads/${app.logoImage}`}
                       alt={app.name}
                       className="w-full h-full object-cover"
                       onError={(e) => {

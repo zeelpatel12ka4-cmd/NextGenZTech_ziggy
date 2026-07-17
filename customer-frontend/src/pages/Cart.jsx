@@ -117,7 +117,7 @@ const Cart = () => {
                         {/* Food Image */}
                         <div className="w-16 h-16 rounded-xl overflow-hidden bg-slate-50 border border-slate-100 flex-shrink-0">
                           <img
-                            src={`https://nextgenztech-ziggy.onrender.com/uploads/${item.image}`}
+                            src={`https://nextgenztech-ziggy-1.onrender.com/uploads/${item.image}`}
                             alt={item.name}
                             className="w-full h-full object-cover"
                             onError={(e) => {

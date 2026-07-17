@@ -133,7 +133,7 @@ const Restaurants = () => {
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-lg overflow-hidden bg-slate-50 border border-slate-100 flex-shrink-0">
                             <img
-                              src={`https://nextgenztech-ziggy.onrender.com/uploads/${restaurant.logoImage}`}
+                              src={`https://nextgenztech-ziggy-1.onrender.com/uploads/${restaurant.logoImage}`}
                               alt={restaurant.name}
                               className="w-full h-full object-cover"
                               onError={(e) => {

@@ -91,7 +91,7 @@ const RestaurantMenu = () => {
               {/* Logo */}
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-slate-50 border border-slate-100 shadow-inner flex-shrink-0">
                 <img
-                  src={`https://nextgenztech-ziggy.onrender.com/uploads/${restaurant.logoImage}`}
+                  src={`https://nextgenztech-ziggy-1.onrender.com/uploads/${restaurant.logoImage}`}
                   alt={restaurant.name}
                   className="w-full h-full object-cover"
                   onError={(e) => {
@@ -163,7 +163,7 @@ const RestaurantMenu = () => {
                             {/* Image and Add controls */}
                             <div className="w-24 h-24 rounded-xl overflow-hidden bg-slate-50 flex-shrink-0 relative border border-slate-100">
                               <img
-                                src={`https://nextgenztech-ziggy.onrender.com/uploads/${food.image}`}
+                                src={`https://nextgenztech-ziggy-1.onrender.com/uploads/${food.image}`}
                                 alt={food.name}
                                 className="w-full h-full object-cover"
                                 onError={(e) => {
